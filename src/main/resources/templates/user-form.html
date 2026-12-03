@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Форма пользователя</title>
+</head>
+<body>
+<form th:action="@{/logout}" method="post" style="float: right;">
+    <button type="submit">Выйти (Logout)</button>
+</form>
+
+<h2>Форма пользователя</h2>
+<form th:action="@{/admin/save}" th:object="${user}" method="post">
+    <input type="hidden" th:field="*{id}"/>
+
+    <label>Имя: <input type="text" th:field="*{name}" required/></label><br><br>
+    <label>Фамилия: <input type="text" th:field="*{lastName}" required/></label><br><br>
+    <label>Email: <input type="email" th:field="*{email}" required/></label><br><br>
+    <label>Пароль:<input type="password" name="password" th:required="${user.id == null}"
+               placeholder="Обновить пароль"/>
+    </label><br><br>
+
+    <div>
+        <label>Роли:</label><br>
+        <div th:each="role : ${allRoles}">
+            <input type="checkbox" name="roleIds" th:value="${role.id}"
+                   th:checked="${user.roles != null and user.roles.contains(role)}"/>
+            <span th:text="${role.name}"></span>
+        </div>
+    </div>
+    <br>
+
+    <button type="submit">Сохранить</button>
+    <a th:href="@{/admin}">Назад к списку</a>
+</form>
+</body>
+</html>
