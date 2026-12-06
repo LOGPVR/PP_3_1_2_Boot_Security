@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Set;
 
 @Service
+@Transactional(readOnly = true)
 public class RoleServiceImpl implements RoleService{
     private RoleDao roleDao;
 
@@ -23,13 +24,11 @@ public class RoleServiceImpl implements RoleService{
     }
 
     @Override
-    @Transactional
     public List<Role> getAllRoles() {
         return roleDao.getAllRoles();
     }
 
     @Override
-    @Transactional
     public Set<Role> findRolesByIds(List<Long> ids) {
         return roleDao.findRolesByIds(ids);
     }
